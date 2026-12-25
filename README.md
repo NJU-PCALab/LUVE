@@ -124,7 +124,7 @@ luve-generate \
 | Low-resolution height × width | 720 × 1280 | 720 × 1280 |
 | Frames / FPS | 49 / 15 | 49 / 15 |
 | LMG steps | 50 | 50 |
-| HCR scheduler steps / skipped prefix | 50 / 10 | 50 / 10 |
+| HCR scheduler steps / skipped prefix | 50 / 5 | 50 / 5 |
 | CFG / seed | 5 / 0 | 5 / 0 |
 
 The command saves one MP4. Use `luve-generate --help` for generation controls.
