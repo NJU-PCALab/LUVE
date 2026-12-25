@@ -15,8 +15,8 @@ from .configuration import LuveConfig
 from .filters import legacy_frequency_filter, spatial_frequency_filter, validate_grid_size
 
 
-Stage = Literal["lf", "hf", "base"]
-ExpertStage = Literal["lf", "hf"]
+Stage = Literal["lf", "hf"]
+ExpertStage = Stage
 Band = Literal["low", "high"]
 
 
@@ -81,8 +81,9 @@ class FrequencyProjection(nn.Module):
     def forward(self, x: torch.Tensor, *args: Any, **kwargs: Any) -> torch.Tensor:
         """Apply the active correction; inactive stages return only the base."""
         stage = self.context.stage
-        if stage not in ("lf", "hf", "base"):
-            raise RuntimeError("Enter model.stage_context(...) before calling native LUVE blocks")
+        if stage not in ("lf", "hf"):
+            raise RuntimeError("Invalid frequency routing stage")
+        
         if stage != self.stage:
             return self.base(x, *args, **kwargs)
         if not self.is_text:
@@ -224,8 +225,8 @@ class LuveDiT(nn.Module):
         Use this around external pipeline code that calls ``patchify`` and
         blocks directly. ``forward`` enters its own context automatically.
         """
-        if stage not in ("lf", "hf", "base"):
-            raise ValueError("stage must be lf, hf or base")
+        if stage not in ("lf", "hf"):
+            raise ValueError("Invalid frequency routing stage")
         previous = (self.frequency_context.stage, self.frequency_context.grid_size, self.frequency_context.batch_size)
         self.frequency_context.stage, self.frequency_context.grid_size, self.frequency_context.batch_size = stage, None, None
         try:
