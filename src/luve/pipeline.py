@@ -89,8 +89,15 @@ class LUVEPipeline:
         return positive, negative
 
     def _predict(self, model, latent, timestep, context, stage: str):
-        prediction = (model(latent, timestep, context, stage=stage) if stage in ("lf", "hf")
-                      else model(latent, timestep, context))
+        if stage == "lmg":
+            prediction = model(latent, timestep, context)
+        elif stage in ("lf", "hf"):
+            prediction = model(
+                latent, timestep, context, stage=stage
+            )
+        else:
+            raise ValueError(f"Invalid denoising stage: {stage!r}")
+    
         if not torch.isfinite(prediction).all().item():
             raise RuntimeError(f"Non-finite denoiser output in {stage}")
         return prediction
