@@ -11,7 +11,7 @@ Profile = Literal["2k", "4k"]
 
 _COMMON_DEFAULTS = {
     "num_frames": 49, "low_height": 720, "low_width": 1280,
-    "low_steps": 50, "steps": 50, "skip_steps": 10,
+    "low_steps": 50, "steps": 50, "skip_steps": 5,
     "cfg_scale": 5, "seed": 0, "fps": 15,
 }
 _PROFILE_DEFAULTS = {
